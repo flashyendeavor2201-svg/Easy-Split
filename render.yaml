@@ -1,0 +1,16 @@
+# Render Blueprint — optional. You can also create the Web Service by hand (see DEPLOY.md).
+services:
+  - type: web
+    name: spliteasy-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build:server
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: MONGODB_URI
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
